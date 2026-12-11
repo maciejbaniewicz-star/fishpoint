@@ -495,7 +495,7 @@ def main() -> int:
     # wdrożenie na tym kroku, a wdrożenie zatrzymane na audycie jest niewidoczne:
     # 8 września 2026 produkcja stała przez dobę właśnie z takiego powodu.
     # Dlatego dział zliczamy osobno i pilnujemy jego rozsądnego zakresu.
-    EDITORIAL_URLS = 219
+    EDITORIAL_URLS = 220
     river_urls = [u for u in urls if "/rzeki/" in u]
     editorial_urls = [u for u in urls if "/rzeki/" not in u]
     check(len(editorial_urls) == EDITORIAL_URLS and len(set(urls)) == len(urls),
