@@ -2,6 +2,11 @@
   "name": "fishpoint",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "fish-point.pl", "custom_domain": true },
+    { "pattern": "www.fish-point.pl", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

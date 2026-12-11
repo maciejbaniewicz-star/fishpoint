@@ -78,8 +78,13 @@ jobs:
       - name: Build dist
         run: ./cloudflare/build-dist.sh
 
+      # versions upload + deploy nie dotyka domen (fish-point.pl, www) — te
+      # ustawia się raz lokalnie przez `wrangler deploy`, więc token CI
+      # potrzebuje tylko uprawnień do Workers, bez dostępu do strefy DNS.
       - name: Deploy
-        run: npx --yes wrangler@4 deploy
+        run: |
+          VID=$(npx --yes wrangler@4 versions upload | tee /dev/stderr | grep -oP 'Worker Version ID: \K[0-9a-f-]+')
+          npx --yes wrangler@4 versions deploy "$VID@100%" --yes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
