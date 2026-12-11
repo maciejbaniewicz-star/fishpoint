@@ -495,7 +495,7 @@ def main() -> int:
     # wdrożenie na tym kroku, a wdrożenie zatrzymane na audycie jest niewidoczne:
     # 8 września 2026 produkcja stała przez dobę właśnie z takiego powodu.
     # Dlatego dział zliczamy osobno i pilnujemy jego rozsądnego zakresu.
-    EDITORIAL_URLS = 220
+    EDITORIAL_URLS = 221
     river_urls = [u for u in urls if "/rzeki/" in u]
     editorial_urls = [u for u in urls if "/rzeki/" not in u]
     check(len(editorial_urls) == EDITORIAL_URLS and len(set(urls)) == len(urls),
@@ -1597,7 +1597,7 @@ def main() -> int:
               "wiersz szczupaka musi nieść wymiar 45 cm i okres 1 I – 30 IV", failures)
 
     full = read("llms-full.txt")
-    start = full.find("## Okresy ochronne ryb i wymiary w 2026 roku")
+    start = full.find(f"## Okresy ochronne ryb i wymiary w {seo_inject.legal_year()} roku")
     section = full[start:full.find("\n## ", start + 10)] if start >= 0 else ""
     check("Szczupak" in section and "45 cm" in section,
           "llms-full.txt musi nieść dane gatunków z tabeli okresów ochronnych", failures)
