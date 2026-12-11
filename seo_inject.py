@@ -864,7 +864,19 @@ def ensure_calendar_month(src, rel, today=None):
     else:
         src = src.replace('<div class="tool-table-wrap">',
                           block + '\n<div class="tool-table-wrap">', 1)
+    src = calendar_month_description(src, species, month, day.year, label, hint)
     return ensure_calendar_opinion(src)
+
+
+def calendar_month_description(src, species, month, year, label, hint):
+    """Opis w wynikach wyszukiwania mówi, jak jest w tym miesiącu — tym samym
+    zdaniem co akapit „month-now" — zamiast ogólnika o całym roku. Ludzie
+    szukają „brania <gatunku> dzisiaj" i „kalendarz brań <gatunku> <miesiąc>"."""
+    first = re.split(r"(?<=[.;])\s", hint, maxsplit=1)[0].rstrip(";.")
+    desc = (f"{month.capitalize()} {year}: {label} — {first[0].lower() + first[1:]}. "
+            f"Kalendarz brań {species} na cały rok, pora dnia, pogoda i prognoza brań na najbliższe dni.")
+    return re.sub(r'(<meta name="description" content=")[^"]*(")',
+                  lambda m: m.group(1) + html.escape(desc, quote=True) + m.group(2), src, count=1)
 
 
 
@@ -1822,6 +1834,18 @@ LEGAL_YEAR_PAGES = {
     "narzedzia/okresy-ochronne.html",
     "pierwsze-kroki/pozwolenia-karta-wedkarska.html",
 }
+
+
+def legal_year(today=None):
+    """Rok, pod którym ludzie szukają przepisów. Od grudnia pytają już o
+    następny („okresy ochronne ryb 2027", „składka PZW 2027"), a szczupak
+    wchodzi w ochronę 1 stycznia — strona musi trafić do indeksu przed tą
+    datą. Rozporządzenie nie jest roczne, więc wartości obowiązują dalej,
+    dopóki nie zmieni go nowelizacja; opis wskazuje stan prawny."""
+    day = today or datetime.date.today()
+    return day.year + 1 if day.month == 12 else day.year
+
+
 # Rok publikatora aktu (Dz.U. 2023 poz. 1373) nie jest rokiem obowiązywania.
 LEGAL_CITATION_YEAR_RE = re.compile(r"(?:Dz\.\s?U\.|poz\.)\s*\d{4}")
 
@@ -1831,7 +1855,7 @@ def refresh_legal_year(src, path):
     rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
     if rel not in LEGAL_YEAR_PAGES:
         return src
-    year = str(datetime.date.today().year)
+    year = str(legal_year())
 
     def bump(match):
         text = match.group(0)

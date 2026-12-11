@@ -1269,7 +1269,7 @@ def main() -> int:
     # wędkarska 2026" — Google Trends, sierpień 2026). Rok musi być bieżący;
     # seo_inject podnosi go przy każdej przebudowie, a ten kontrakt pilnuje,
     # żeby strona nie została z zeszłorocznym.
-    current_year = str(datetime.date.today().year)
+    current_year = str(seo_inject.legal_year())
     for relative in sorted(seo_inject.LEGAL_YEAR_PAGES):
         html = read(relative)
         for label, pattern in (

@@ -451,6 +451,60 @@ def join_pl(items: list[str]) -> str:
     return ", ".join(items[:-1]) + " i " + items[-1]
 
 
+# Miasta w kolejności wielkości. Wodowskaz w mieście to ten, którego ludzie
+# szukają („stan wody Wisły Warszawa"), więc w opisie idą przed wsiami.
+SNIPPET_TOWNS = (
+    "Warszawa", "Kraków", "Wrocław", "Poznań", "Gdańsk", "Szczecin", "Bydgoszcz", "Lublin",
+    "Białystok", "Częstochowa", "Radom", "Toruń", "Rzeszów", "Kielce", "Gliwice", "Olsztyn",
+    "Opole", "Gorzów", "Elbląg", "Płock", "Zielona Góra", "Tarnów", "Kalisz", "Koszalin",
+    "Legnica", "Grudziądz", "Słupsk", "Jelenia Góra", "Nowy Sącz", "Konin", "Piotrków",
+    "Inowrocław", "Lubin", "Ostrołęka", "Stargard", "Gniezno", "Głogów", "Przemyśl",
+    "Stalowa Wola", "Zamość", "Chełm", "Tczew", "Ełk", "Łomża", "Mielec", "Puławy", "Racibórz",
+    "Sandomierz", "Włocławek", "Nysa", "Kłodzko", "Sanok", "Jarosław", "Krosno", "Oświęcim",
+    "Brzeg", "Oława", "Koźle", "Sieradz", "Wyszków", "Pułtusk", "Nowy Targ", "Dęblin", "Słubice",
+    "Kostrzyn", "Gryfino", "Chełmno", "Śrem", "Oborniki", "Międzychód", "Wronki", "Koło",
+    "Uniejów", "Włodawa", "Dynów", "Lesko", "Nisko", "Szczucin", "Zawichost", "Modlin", "Skoczów",
+    "Ustroń",
+)
+
+
+def snippet_stations(river: River, limit: int = 4) -> str:
+    """Kilka stacji do opisu w wynikach wyszukiwania — najpierw te w dużych
+    miastach, potem rozłożone wzdłuż biegu, bo ludzie szukają
+    „stan wody [rzeka] [miejscowość]"."""
+    # „Częstochowa 3", „Mielec 2" — numer łaty nic czytelnikowi nie mówi.
+    names = list(dict.fromkeys(re.sub(r"\s+\d+$", "", row["station"])
+                               for row in river.rows if row["station"] != "—"))
+
+    def town_rank(name: str) -> int:
+        return next((i for i, town in enumerate(SNIPPET_TOWNS)
+                     if re.match(re.escape(town) + r"(?:$|[\s\-(])", name)), -1)
+
+    picked, towns = [], set()
+    for name in sorted((n for n in names if town_rank(n) >= 0), key=town_rank):
+        if town_rank(name) not in towns and len(picked) < limit:
+            towns.add(town_rank(name))
+            picked.append(name)
+    rest = [n for n in names if n not in picked]
+    if len(picked) < limit and rest:
+        need = limit - len(picked)
+        step = (len(rest) - 1) / max(need - 1, 1)
+        picked += list(dict.fromkeys(rest[round(i * step)] for i in range(min(need, len(rest)))))
+    return f" ({', '.join(picked)})" if picked else ""
+
+
+def snippet_status(river: River) -> str:
+    """Jedno zdanie o stanie wobec progów, liczone z tych samych odczytów co tabela."""
+    if not river.measured:
+        return "Brak świeżych odczytów IMGW."
+    alarm, warn = river.above_alarm, river.above_warning
+    if alarm:
+        return f"Stan alarmowy: {join_pl([row['station'] for row in alarm[:3]])}."
+    if warn:
+        return f"Stan ostrzegawczy: {join_pl([row['station'] for row in warn[:3]])}."
+    return "Ostatni odczyt: wszystkie stacje poniżej stanu ostrzegawczego."
+
+
 def reading_sentence(river: River) -> str:
     """Stan wobec progów ostrzegawczych — z nazwami stacji, więc zdanie
     opisuje tę rzekę, a nie „rzekę w ogóle"."""
@@ -901,11 +955,12 @@ def render_river(river: River, built: datetime.date, history_days: int = 0,
                  target: Path | None = None, all_rivers: list[River] | None = None) -> str:
     stamp = river.newest_stamp
     count = len(river.rows)
-    title = (f"Stan wody na {river.locative} — {count} "
+    title = (f"Stan wody na {river.locative} dziś — aktualny poziom, {count} "
              f"{plural(count, 'wodowskaz', 'wodowskazy', 'wodowskazów')} IMGW | FishPoint")
-    description = (f"Stan wody i temperatura na {river.locative}: odczyty z {count} "
-                   f"{plural(count, 'wodowskazu', 'wodowskazów', 'wodowskazów')} IMGW, progi ostrzegawcze, "
-                   "spadek odcinka i co poziom zmienia dla wędkarza.")[:250]
+    description = (f"Aktualny stan wody na {river.locative}: {count} "
+                   f"{plural(count, 'wodowskaz', 'wodowskazy', 'wodowskazów')} IMGW"
+                   f"{snippet_stations(river)}. {snippet_status(river)} "
+                   "Poziom, temperatura wody i odległość od progu ostrzegawczego.")[:250]
     lead = (f"Wszystkie wodowskazy IMGW-PIB na {river.locative} w jednej tabeli — z progiem ostrzegawczym "
             "i temperaturą wody tam, gdzie jest mierzona."
             + (f" Najnowszy odczyt w tym zestawieniu pochodzi z {stamp}." if stamp else ""))
