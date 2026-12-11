@@ -13,10 +13,10 @@ from pathlib import Path
 BASE = "https://fish-point.pl"          # <-- PODMIEŃ po kupnie domeny i uruchom ponownie
 # Komentarze giscus (GitHub Discussions) — na wpisach blogowych (aktualnosci).
 # Puste GISCUS_REPO = wyłączone. Wymaga zainstalowania aplikacji giscus na repo.
-GISCUS_REPO = "kerlingruppen/fishpoint-comments"
-GISCUS_REPO_ID = "R_kgDOTTiC_g"
+GISCUS_REPO = "maciejbaniewicz-star/fishpoint"
+GISCUS_REPO_ID = "R_kgDOS3rnng"
 GISCUS_CATEGORY = "Announcements"
-GISCUS_CATEGORY_ID = "DIC_kwDOTTiC_s4DA1zO"
+GISCUS_CATEGORY_ID = "DIC_kwDOS3rnns4DA1tx"
 # Newsletter — własny formularz wysyłający na endpoint MailerLite.
 # Puste = sekcja newslettera się nie pojawia. Świadomie NIE używamy gotowej
 # wklejki z panelu: ciągnęłaby ~15 kB własnego CSS, webfont Open Sans, dwa

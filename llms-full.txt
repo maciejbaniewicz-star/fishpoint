@@ -1098,14 +1098,14 @@ Published: 2026-07-09
 Modified: 2026-09-09
 Type: CollectionPage
 Sources:
-- [🎣Pytania i poradyNie wiesz, jak dobrać sprzęt albo gdzie łowić? Zapytaj społeczność — dział z oznaczaniem najlepszej odpowiedzi.](https://github.com/kerlingruppen/fishpoint-comments/discussions/categories/q-a)
-- [📸Pochwal się rybąPokaż swój połów, opowiedz historię z wody i zainspiruj innych. Galeria trofeów i relacji znad wody.](https://github.com/kerlingruppen/fishpoint-comments/discussions/categories/show-and-tell)
-- [💬Rozmowy ogólneWszystko o wędkarstwie: pogoda, plany wyjazdów, sprzęt, techniki i luźne pogaduchy między wędkarzami.](https://github.com/kerlingruppen/fishpoint-comments/discussions/categories/general)
-- [💡Pomysły do serwisuCzego brakuje Ci na FishPoint? Zaproponuj nowy poradnik, narzędzie albo funkcję — czytamy każdy pomysł.](https://github.com/kerlingruppen/fishpoint-comments/discussions/categories/ideas)
-- [📊AnkietyGłosuj i sprawdź, co myślą inni — ulubione metody, przynęty, gatunki i sprzęt w wędkarskich sondach.](https://github.com/kerlingruppen/fishpoint-comments/discussions/categories/polls)
-- [🗂️Wszystkie wątkiPrzeglądaj całe forum, szukaj tematów i śledź najnowsze dyskusje w jednym miejscu.](https://github.com/kerlingruppen/fishpoint-comments/discussions)
-- [✍ Załóż nowy wątek](https://github.com/kerlingruppen/fishpoint-comments/discussions/new/choose)
-- [Wszystkie wątki](https://github.com/kerlingruppen/fishpoint-comments/discussions)
+- [🎣Pytania i poradyNie wiesz, jak dobrać sprzęt albo gdzie łowić? Zapytaj społeczność — dział z oznaczaniem najlepszej odpowiedzi.](https://github.com/maciejbaniewicz-star/fishpoint/discussions/categories/q-a)
+- [📸Pochwal się rybąPokaż swój połów, opowiedz historię z wody i zainspiruj innych. Galeria trofeów i relacji znad wody.](https://github.com/maciejbaniewicz-star/fishpoint/discussions/categories/show-and-tell)
+- [💬Rozmowy ogólneWszystko o wędkarstwie: pogoda, plany wyjazdów, sprzęt, techniki i luźne pogaduchy między wędkarzami.](https://github.com/maciejbaniewicz-star/fishpoint/discussions/categories/general)
+- [💡Pomysły do serwisuCzego brakuje Ci na FishPoint? Zaproponuj nowy poradnik, narzędzie albo funkcję — czytamy każdy pomysł.](https://github.com/maciejbaniewicz-star/fishpoint/discussions/categories/ideas)
+- [📊AnkietyGłosuj i sprawdź, co myślą inni — ulubione metody, przynęty, gatunki i sprzęt w wędkarskich sondach.](https://github.com/maciejbaniewicz-star/fishpoint/discussions/categories/polls)
+- [🗂️Wszystkie wątkiPrzeglądaj całe forum, szukaj tematów i śledź najnowsze dyskusje w jednym miejscu.](https://github.com/maciejbaniewicz-star/fishpoint/discussions)
+- [✍ Załóż nowy wątek](https://github.com/maciejbaniewicz-star/fishpoint/discussions/new/choose)
+- [Wszystkie wątki](https://github.com/maciejbaniewicz-star/fishpoint/discussions)
 Media credits and embeds:
 - [FishPoint](https://www.facebook.com/profile.php?id=61591546555168)
 - [FishPoint na Facebooku](https://www.facebook.com/profile.php?id=61591546555168)
