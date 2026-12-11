@@ -4,3 +4,5 @@
 obrazy/
 scripts/facebook-comments/.used-articles.json
 scripts/facebook-comments/.commented-posts.json
+dist/
+.wrangler/

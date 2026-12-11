@@ -1,0 +1,21 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(self), microphone=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://assets.mailerlite.com; script-src 'self' 'unsafe-inline' https://giscus.app https://pagead2.googlesyndication.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://www.googletagservices.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://giscus.app https://api.github.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; frame-src 'self' https://giscus.app https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; media-src 'self' https:
+
+/feed.xml
+  Cache-Control: public, max-age=900, must-revalidate
+/sitemap.xml
+  Cache-Control: public, max-age=900, must-revalidate
+/nav-sections.json
+  Cache-Control: public, max-age=900, must-revalidate
+/site.webmanifest
+  Cache-Control: public, max-age=86400, must-revalidate
+/assets/*
+  Cache-Control: public, max-age=2592000
+/css/*
+  Cache-Control: public, max-age=2592000
+/js/*
+  Cache-Control: public, max-age=2592000
