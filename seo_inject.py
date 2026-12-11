@@ -3056,6 +3056,104 @@ AFFILIATE_LINKS = {
             "Porównaj średnice i rodzaje linek po ustaleniu metody oraz wielkości ryb.",
         ),
     ),
+    # Kalendarze brań — strony z największym ruchem z wyszukiwarki (GSC,
+    # wrzesień–grudzień 2026). Kategorie dobrane do metody typowej dla gatunku.
+    "poradniki/kalendarz-bran-szczupak.html": (
+        (
+            "https://webep1.com/go/89081d9c3",
+            "Wędki spinningowe",
+            "Porównaj moc i ciężar wyrzutu pod przynęty szczupakowe.",
+        ),
+        (
+            "https://webep1.com/go/8877c7e5c3",
+            "Woblery",
+            "Sprawdź woblery według głębokości prowadzenia w danym miesiącu.",
+        ),
+        (
+            "https://webep1.com/go/885f8602c3",
+            "Gumy i rippery",
+            "Dobierz rozmiar gumy do pory roku i aktywności szczupaka.",
+        ),
+    ),
+    "poradniki/kalendarz-bran-okon.html": (
+        (
+            "https://webep1.com/go/885f8602c3",
+            "Gumy i rippery",
+            "Porównaj małe gumy na okonia do lekkiego spinningu.",
+        ),
+        (
+            "https://webep1.com/go/f536215bc3",
+            "Kołowrotki spinningowe",
+            "Dobierz lekki kołowrotek do wędki na okonia.",
+        ),
+    ),
+    "poradniki/kalendarz-bran-sandacz.html": (
+        (
+            "https://webep1.com/go/885f8602c3",
+            "Kopyta i rippery",
+            "Sprawdź klasyczne gumy do łowienia sandacza z opadu.",
+        ),
+        (
+            "https://webep1.com/go/9c39f3a6c3",
+            "Plecionki",
+            "Porównaj plecionki, które przenoszą delikatne branie sandacza.",
+        ),
+    ),
+    "poradniki/kalendarz-bran-leszcz.html": (
+        (
+            "https://webep1.com/go/b371c4e1c3",
+            "Wędki feederowe",
+            "Porównaj feedery i pickery do łowienia leszcza na gruncie.",
+        ),
+        (
+            "https://webep1.com/go/fee88a95c3",
+            "Zanęty",
+            "Sprawdź zanęty i gliny do nęcenia leszcza.",
+        ),
+    ),
+    "poradniki/kalendarz-bran-karp.html": (
+        (
+            "https://webep1.com/go/6608d83bc3",
+            "Kulki i pellety",
+            "Dobierz kulki i pellety do temperatury wody w danym miesiącu.",
+        ),
+        (
+            "https://webep1.com/go/b1df355ec3",
+            "Wędki karpiowe",
+            "Porównaj wędki karpiowe według dystansu i masy zestawu.",
+        ),
+    ),
+    "poradniki/kalendarz-bran-karas.html": (
+        (
+            "https://webep1.com/go/fee88a95c3",
+            "Zanęty",
+            "Sprawdź zanęty do łowienia karasia na spławik i grunt.",
+        ),
+    ),
+    "poradniki/kalendarz-bran-sum.html": (
+        (
+            "https://webep1.com/go/9c39f3a6c3",
+            "Plecionki",
+            "Porównaj mocne plecionki do holu dużego suma.",
+        ),
+    ),
+    "poradniki/kalendarz-bran.html": (
+        (
+            "https://webep1.com/go/89081d9c3",
+            "Wędki spinningowe",
+            "Porównaj wędki do łowienia drapieżników w sezonie.",
+        ),
+        (
+            "https://webep1.com/go/b371c4e1c3",
+            "Wędki feederowe",
+            "Sprawdź feedery do łowienia ryb spokojnego żeru.",
+        ),
+        (
+            "https://webep1.com/go/1a035dcfc3",
+            "Przynęty sztuczne",
+            "Zobacz gumy, woblery i błystki na drapieżniki.",
+        ),
+    ),
 }
 def build_affiliate_links(rel):
     """Buduje jawny blok linków afiliacyjnych tylko dla skonfigurowanej strony."""
